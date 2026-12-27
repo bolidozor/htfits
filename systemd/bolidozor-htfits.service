@@ -1,0 +1,14 @@
+[Unit]
+Description=htfits - PNG previews of Bolidozor FITS files (rtbolidozor.astro.cz/f.png)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=roman
+WorkingDirectory=/home/roman/repos/htfits
+ExecStart=/usr/bin/gunicorn --workers 4 --timeout 60 --bind 127.0.0.1:7100 htfits:application
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
